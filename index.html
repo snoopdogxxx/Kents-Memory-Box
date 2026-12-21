@@ -3497,9 +3497,9 @@ body.kmb-paused .bug, body.kmb-paused .bug *, body.kmb-paused .dust { animation-
 
     world.style.transform = `translate3d(${cam.x.toFixed(2)}px, ${cam.y.toFixed(2)}px, ${cam.z.toFixed(2)}px) rotateX(${cam.rx.toFixed(2)}deg) rotateY(${cam.ry.toFixed(2)}deg)`;
     if (window.kmbFollow) kmbFollow(world.style.transform);
-    // v106: put the box contents away whenever the walls or closed flaps should be covering them,
+    // v107: put the box contents away whenever the walls or closed flaps should be covering them,
     // so no phone can draw a keepsake through the cardboard while the view moves
-    box.classList.toggle('kmb-tucked', (Math.abs(cam.ry) > 45 && cam.rx > -30) || (-flaps.l < 18 && flaps.r < 18));
+    box.classList.toggle('kmb-tucked', (Math.abs(cam.ry) > 70 && cam.rx > -12) || (-flaps.l < 18 && flaps.r < 18));
 
     const isZoomed = zoomT > 0.65;
     if (isZoomed !== lastZoomed) {
