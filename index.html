@@ -6231,5 +6231,14 @@ document.querySelectorAll('.keepsake').forEach(el => {
 .item-camera .cam-glass { box-shadow: none; }
 body.is-zoomed .item-camera.k-on > .k-lift { transform: translateY(-4px) scale(1.07); }
 </style>
+<style id="crayon-flicker-fix-v105">
+/* The crayons and their box sat 1-2px apart in 3D, which some phones draw in a changing order (flicker).
+   Draw the whole set as one flat piece (same method as the camera); box thickness is now a solid shadow. */
+.keepsake.item-folio, .item-folio > .k-lift, .item-folio .am-box, .item-folio .am-chalk { transform-style: flat; -webkit-transform-style: flat; }
+.item-folio .am-box-base, .item-folio .am-box-side { display: none; }
+.item-folio .am-box-top { box-shadow: 0 3px 0 #2a1a1e, 0 6px 0 #0f090b, 0 11px 18px rgba(0,0,0,.55), inset 0 0 8px rgba(0,0,0,.6); }
+.item-folio::after { z-index: -1; }
+body.is-zoomed .item-folio.k-on > .k-lift { transform: translateY(3px) scale(1.05); }
+</style>
 </body>
 </html>
