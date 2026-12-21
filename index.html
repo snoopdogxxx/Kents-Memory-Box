@@ -742,7 +742,7 @@
   .item-camera {
     top: 197px; left: 148px;
     width: 152px; height: 112px;
-    transform: translateZ(18px) rotate(-5deg) scale(1.01);
+    transform: translateZ(26px) rotate(-5deg) scale(1.01);   /* v102: was 18px, only 1px from the recipe book that overlaps it */
   }
 
   .cam-strap { position:absolute; left:80px; top:66px; width:64px; height:38px; border:4px solid #c3c3bc; border-radius:50%;
@@ -6217,7 +6217,7 @@ document.querySelectorAll('.keepsake').forEach(el => {
 <style id="camera-flicker-fix">
 /* v101: the camera's parts sat 0-2px apart in 3D, which some older phones draw in a changing order (flicker).
    Draw the camera as one flat piece; its thickness is now a solid shadow instead of two extra planes. */
-.item-camera .cam-body, .item-camera .cam-ring { transform-style: flat; -webkit-transform-style: flat; }
+.item-camera > .k-lift, .item-camera .cam-body, .item-camera .cam-ring { transform-style: flat; -webkit-transform-style: flat; }
 .item-camera .cam-body::before, .item-camera .cam-body::after { display: none; }
 .item-camera .cam-body { box-shadow: 0 2px 0 #a3a9b1, 0 4px 0 #8a9099, 0 11px 18px rgba(0,0,0,.55), inset 0 1px 2px #fff; }
 </style>
