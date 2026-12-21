@@ -2485,7 +2485,7 @@ body.zooming *,body.zooming *::before,body.zooming *::after{animation-play-state
       <div class="bulb"></div>
     </div>
 
-    <div class="box" id="box">
+    <div class="box lid-shut" id="box">
 
       <div class="face face-back"></div>
       <div class="face face-left">
@@ -3432,6 +3432,7 @@ body.kmb-paused .bug, body.kmb-paused .bug *, body.kmb-paused .dust { animation-
     flapL.style.transform = `rotateX(90deg) rotateY(${flaps.l.toFixed(2)}deg)`;
     flapR.style.transform = `rotateX(90deg) rotateY(${flaps.r.toFixed(2)}deg)`;
     tapeStrip.style.opacity = flaps.tape.toFixed(3);
+    box.classList.toggle('lid-shut', Math.abs(flaps.l) < 2 && Math.abs(flaps.r) < 2);   // v105: nothing inside is drawn while the lid is shut
 
     const driftX = Math.sin(panT * Math.PI) * -28;
     const driftZ = panT * 35;
@@ -6228,6 +6229,10 @@ document.querySelectorAll('.keepsake').forEach(el => {
 .item-camera .cam-ring { box-shadow: 0 3px 0 rgba(0,0,0,.28); }
 .item-camera .cam-strap { box-shadow: 0 3px 0 rgba(0,0,0,.25); }
 .item-camera .cam-glass { box-shadow: none; }
+</style>
+<style id="lid-shut-v105">
+/* some older phones draw the contents through the walls of the closed box */
+.box.lid-shut #boxFloor * { visibility: hidden !important; }
 </style>
 </body>
 </html>
