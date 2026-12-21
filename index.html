@@ -4592,7 +4592,7 @@ body.kmb-paused .bug, body.kmb-paused .bug *, body.kmb-paused .dust { animation-
     const numEl = $('scNum'), hiEl = $('scHi');
     const pad = n => String(Math.max(0, Math.round(n))).padStart(5, '0');
     const done = new Set();
-    let score = 0, shown = 0, hi = 0, hiFrom = 0, raf = null;
+    let score = 0, shown = 0, hi = 0, hiFrom = 0, raf = null, locked = false;   // locked = the final score summary has been shown
     try { hi = parseInt(localStorage.getItem('kmb-hi-v2'), 10) || 0; } catch (_) {}
     hiFrom = hi;
     hiEl.textContent = pad(hi);
@@ -4650,6 +4650,7 @@ body.kmb-paused .bug, body.kmb-paused .bug *, body.kmb-paused .dust { animation-
       if (done.has(key)) return false;       // each item only pays once
       done.add(key);
       if (window.kmbSound) kmbSound.award(key);
+      if (locked) return true;             // after the summary: still plays, but no more points or hi-score
       score += pts;
       saveHi();
       numEl.classList.remove('bump'); void numEl.offsetWidth; numEl.classList.add('bump');
@@ -4659,11 +4660,21 @@ body.kmb-paused .bug, body.kmb-paused .bug *, body.kmb-paused .dust { animation-
       return true;
     }
     function reset() {
-      done.clear(); score = 0;
+      done.clear(); score = 0; locked = false;
       saveHi(); tick();
     }
 
-    window.kmbScore = { R: RULES, award, reset, get score() { return score; }, get hi() { return hi; } };
+    // freeze the run's score; bonuses already earned (still waiting on their short delay) are paid first
+    function lock() {
+      const n = (window.kmbProgress && kmbProgress.total) || 8;
+      if (all('clean', 0, n)) {
+        award('bonusClean', RULES.cleanAll, 'SPARKLING BOX!', true);
+        if (all('find', 0, n) && all('page', 1, 2) && done.has('sideL') && done.has('sideR')) award('bonusMaster', RULES.master, 'MEMORY MASTER!', true);
+      }
+      locked = true;
+    }
+
+    window.kmbScore = { R: RULES, award, reset, lock, get score() { return score; }, get hi() { return hi; } };
   })();
 
   /* ===== Bugs =====
@@ -5632,6 +5643,7 @@ document.querySelectorAll('.keepsake').forEach(el => {
     if (open()) return;
     const bugs = window.kmbBugStats || [0, 0], stuffs = $('stkTitle').textContent.match(/\d+\/\d+/);
     shown = true;
+    if (window.kmbScore) kmbScore.lock();
     if (window.kmbSound) kmbSound.play('end');
     const n = stuffs ? stuffs[0].split('/') : [0, 8];
     countUp($('endScore'), window.kmbScore ? kmbScore.score : 0, '');
@@ -6204,5 +6216,3 @@ document.querySelectorAll('.keepsake').forEach(el => {
 </style>
 </body>
 </html>
-
-<!-- GitHub Pages deployment update -->
