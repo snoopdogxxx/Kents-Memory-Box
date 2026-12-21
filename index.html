@@ -3497,6 +3497,9 @@ body.kmb-paused .bug, body.kmb-paused .bug *, body.kmb-paused .dust { animation-
 
     world.style.transform = `translate3d(${cam.x.toFixed(2)}px, ${cam.y.toFixed(2)}px, ${cam.z.toFixed(2)}px) rotateX(${cam.rx.toFixed(2)}deg) rotateY(${cam.ry.toFixed(2)}deg)`;
     if (window.kmbFollow) kmbFollow(world.style.transform);
+    // v106: put the box contents away whenever the walls or closed flaps should be covering them,
+    // so no phone can draw a keepsake through the cardboard while the view moves
+    box.classList.toggle('kmb-tucked', (Math.abs(cam.ry) > 45 && cam.rx > -30) || (-flaps.l < 18 && flaps.r < 18));
 
     const isZoomed = zoomT > 0.65;
     if (isZoomed !== lastZoomed) {
@@ -6239,6 +6242,11 @@ body.is-zoomed .item-camera.k-on > .k-lift { transform: translateY(-4px) scale(1
 .item-folio .am-box-top { box-shadow: 0 3px 0 #2a1a1e, 0 6px 0 #0f090b, 0 11px 18px rgba(0,0,0,.55), inset 0 0 8px rgba(0,0,0,.6); }
 .item-folio::after { z-index: -1; }
 body.is-zoomed .item-folio.k-on > .k-lift { transform: translateY(3px) scale(1.05); }
+</style>
+<style id="tuck-contents-v106">
+.box.kmb-tucked #boxFloor > *, .box.kmb-tucked #boxFloor > * *,
+.box.kmb-tucked #boxFloor > *::before, .box.kmb-tucked #boxFloor > *::after,
+.box.kmb-tucked #boxFloor > * *::before, .box.kmb-tucked #boxFloor > * *::after { visibility: hidden !important; }
 </style>
 </body>
 </html>
