@@ -6223,13 +6223,11 @@ document.querySelectorAll('.keepsake').forEach(el => {
 </style>
 <style id="camera-shadow-fix-v103">
 /* v103: older GPUs redraw soft (blurred) shadows badly while a neighbouring keepsake animates.
-   The camera is now a single flat layer with solid-edged shadows only. */
-.keepsake.item-camera { transform-style: flat; -webkit-transform-style: flat; }
+   The camera uses solid-edged shadows only. */
 .item-camera .cam-body { box-shadow: 0 2px 0 #a3a9b1, 0 4px 0 #8a9099, 0 8px 0 rgba(0,0,0,.28); }
 .item-camera .cam-ring { box-shadow: 0 3px 0 rgba(0,0,0,.28); }
 .item-camera .cam-strap { box-shadow: 0 3px 0 rgba(0,0,0,.25); }
 .item-camera .cam-glass { box-shadow: none; }
-body.is-zoomed .item-camera.k-on > .k-lift { transform: translateY(-4px) scale(1.07); }
 </style>
 </body>
 </html>
